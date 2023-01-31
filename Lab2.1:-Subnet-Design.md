@@ -72,7 +72,25 @@ When connecting the end devices to the switches, make sure to check what ports a
  
 At this point you should be able to ping other devices (in the same VLAN) that are connected to the same switch, but nothing else.
 ## Part 4. Configure Trunking
-This part of the network configuration involves setting up the trunk ports on the core switches and the edge switches.
+This part of the network configuration involves setting up the trunk ports on the core switches and the edge switches. 
+ 
+Start by adding the VLANs to the VLAN database on each core switch (see the relevant commands above in part 1).
+  
+To make a port a trunk port on the core switches, run:
+```
+switchport trunk encapsulation dotlq
+```
+```
+switchport mode trunk
+```
+For the edge switches you can just run:
+```
+switchport mode trunk
+```
+In this lab:
+* VLANs include 100, 110, 130, and 140 on the core switches
+* Trunk ports for FE 0/1 and FE 0/2 on the core switches
+* Trunk ports for FE 0/1 on the edge switches
 # Issues and Troubleshooting
 
 # Questions/Reflection
