@@ -109,11 +109,19 @@ At this point you should be able to ping other systems on different switches tha
 ## Part 6. Enable Routing
 At this point the core switches are connected to the switches on their side of the network. We're going to configure the East core switch as a router, adding the gateway IPs for each subnet to correspond with the proper VLAN:
 ```
-(config)ip routing (turns on routing on multilayer switches)
-(config)interface vlan 100 (brings you into vlan interface config mode)
-(config-if)ip address 10.25.100.1 255.255.255.0 (set the ip address of 10.25.100.1 for vlan 100 on a routing switch)
+(config)ip routing
 ```
-NOTE: This only needs to be set on the router-switch acting as the gateway for the vlan 
+The command above will turn routing for the multilayer switch.
+```
+(config)interface vlan [VLAN_NUM]
+```
+Run the command above to enter into the vlan interface config mode.
+```
+(config-if)ip address [ROUTER_IP] [NETMASK]
+```
+The command above will set the router IP for the associated VLAN on a routing switch. 
+
+NOTE: These commands only need to be set on the router-switch acting as the gateway for the VLAN (so in this case, just the EAST wing, not the WEST)
  
 Once this is set up you should be able to ping different systems on different VLANs in the EAST wing.
 ## Part 7. Configure East-West Trunk
@@ -121,8 +129,9 @@ Now, configure the "gigabit ethernet" port 0/1 on each of the core switches as a
 
 At this point you should be able to ping any device from any other device in the network.
 # Issues and Troubleshooting
-
+I didn't have any major troubleshooting issues during this lab, I just had to triple-check IPs as I went so that configurations were correct. I remembered that in Packet Tracer the first ping request or two after a major config adjustment doesn't go through, so everything worked as intended with a little time.
 # Questions/Reflection
+Completed:
 * Commands to navigate different modes on a Cisco Switch/Router (enable, config t...) and how you know what mode you are in
 * Commands to create VLANS on switch
 * Setting access and trunk ports on switch
