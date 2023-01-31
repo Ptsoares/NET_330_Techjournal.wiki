@@ -72,7 +72,7 @@ When connecting the end devices to the switches, make sure to check what ports a
  
 At this point you should be able to ping other devices (in the same VLAN) that are connected to the same switch, but nothing else.
 ## Part 4. Configure Trunking
-This part of the network configuration involves setting up the trunk ports on the core switches.
+This part of the network configuration involves setting up the trunk ports on the core switches and the edge switches.
 # Issues and Troubleshooting
 
 # Questions/Reflection
