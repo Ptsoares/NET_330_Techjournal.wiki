@@ -36,13 +36,32 @@ In this lab:
 * VLAN **130** (Lab1) needs to be added to East-02 switch only
 * VLAN **140** (Lab2) needs to be added to West-02 switch only
 ## Part 2. Assigning VLANs to Ports
-
+In order to assign VLANs to ports, you first need to specify the port (assuming you're already in config mode):
+```
+interface FastEthernet0/[NUM]
+```
+Then specify the VLAN number (make sure it's already in the database):
+```
+switchport access vlan [VLAN_NUM]
+```
+```
+exit
+``` 
+A note from the professor on making this process faster (because the commands above won't scale well):
+```
+(config)interface range FastEthernet 0/[PORT_START]-[PORT_END]
+```
+The command above lets you configure multiple ports at one time.
+```
+(config-if-range)switchport access vlan [VLAN_NUM]
+```
+The command above defines the vlan for all ports in the range.
 In this lab:
 * All edge switches assigned VLAN 100 (FacStaff) on ports 4-12 
 * All edge switches assigned VLAN 110 (Student) on ports 13-20
 * East-Edge-02 assigned VLAN 130 (Lab1) on ports 21-24
 * West-Edge-02 assigned VLAN 140 (Lab2) on ports 21-24
-
+## Part 3. 
 # Issues and Troubleshooting
 
 # Questions/Reflection
