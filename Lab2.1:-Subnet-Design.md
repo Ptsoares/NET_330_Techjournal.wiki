@@ -106,6 +106,14 @@ In this lab:
 Now that the switches are configured with Trunk ports, it's time to connect them with cross-over cables.
  
 At this point you should be able to ping other systems on different switches that are on the same VLAN (same core switch).
+## Part 6. Enable Routing
+At this point the core switches are connected to the switches on their side of the network. We're going to configure the East core switch as a router, adding the gateway IPs for each subnet to correspond with the proper VLAN:
+```
+(config)ip routing (turns on routing on multilayer switches)
+(config)interface vlan 100 (brings you into vlan interface config mode)
+(config-if)ip address 10.25.100.1 255.255.255.0 (set the ip address of 10.25.100.1 for vlan 100 on a routing switch)
+```
+NOTE: This only needs to be set on the router-switch acting as the gateway for the vlan
 # Issues and Troubleshooting
 
 # Questions/Reflection
