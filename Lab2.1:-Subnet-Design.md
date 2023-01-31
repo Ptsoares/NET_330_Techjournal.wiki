@@ -105,7 +105,7 @@ In this lab:
 ## Part 5. Connecting Edge Switches to Core
 Now that the switches are configured with Trunk ports, it's time to connect them with cross-over cables.
  
-At this point you should be able to ping other systems on different switches that are on the same VLAN.
+At this point you should be able to ping other systems on different switches that are on the same VLAN (same core switch).
 # Issues and Troubleshooting
 
 # Questions/Reflection
