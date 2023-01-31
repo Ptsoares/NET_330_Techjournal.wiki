@@ -100,7 +100,12 @@ switchport trunk allowed vlan remove [VLAN_NUM]
 In this lab:
 * VLANs include 100, 110, 130, and 140 on the core switches
 * Trunk ports for FE 0/1 and FE 0/2 on the core switches
-* Trunk ports for FE 0/1 on the edge switches
+* Trunk ports for FE 0/1 on the edge switches 
+ 
+## Part 5. Connecting Edge Switches to Core
+Now that the switches are configured with Trunk ports, it's time to connect them with cross-over cables.
+ 
+At this point you should be able to ping other systems on different switches that are on the same VLAN.
 # Issues and Troubleshooting
 
 # Questions/Reflection
