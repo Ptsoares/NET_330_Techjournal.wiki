@@ -68,8 +68,11 @@ Now that the routers have their VLANs set up, we'll apply them on the end device
  
 Pay close attention to the netmask, and make sure not to accidentally assign your router IP when setting IPs for devices. 
 
-When connecting the end devices to the switches, make sure to check what ports are assigned to which VLANs, it's critical that the end devices are plugged into a port that corresponds with their VLAN (See the table above and the bullet points at the end of part 2).
-## Part 4. 
+When connecting the end devices to the switches, make sure to check what ports are assigned to which VLANs, it's critical that the end devices are plugged into a port that corresponds with their VLAN (See the table above and the bullet points at the end of part 2). 
+ 
+At this point you should be able to ping other devices (in the same VLAN) that are connected to the same switch, but nothing else.
+## Part 4. Configure Trunking
+This part of the network configuration involves setting up the trunk ports on the core switches.
 # Issues and Troubleshooting
 
 # Questions/Reflection
