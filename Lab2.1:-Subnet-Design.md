@@ -113,7 +113,13 @@ At this point the core switches are connected to the switches on their side of t
 (config)interface vlan 100 (brings you into vlan interface config mode)
 (config-if)ip address 10.25.100.1 255.255.255.0 (set the ip address of 10.25.100.1 for vlan 100 on a routing switch)
 ```
-NOTE: This only needs to be set on the router-switch acting as the gateway for the vlan
+NOTE: This only needs to be set on the router-switch acting as the gateway for the vlan 
+ 
+Once this is set up you should be able to ping different systems on different VLANs in the EAST wing.
+## Part 7. Configure East-West Trunk
+Now, configure the "gigabit ethernet" port 0/1 on each of the core switches as a trunk port for the VLANs (as seen in the earlier part of the lab). Connect these ports with a cross-over cable.
+
+At this point you should be able to ping any device from any other device in the network.
 # Issues and Troubleshooting
 
 # Questions/Reflection
