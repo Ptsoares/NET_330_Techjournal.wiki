@@ -61,7 +61,11 @@ In this lab:
 * All edge switches assigned VLAN 110 (Student) on ports 13-20
 * East-Edge-02 assigned VLAN 130 (Lab1) on ports 21-24
 * West-Edge-02 assigned VLAN 140 (Lab2) on ports 21-24
-## Part 3. 
+## Part 3. Configuring End Devices
+Now that the routers have their VLANs set up, we'll apply them on the end devices. Reference the table above for the different VLANs and their respective subnets:
+* If the network is of a reasonable size, I recommend creating a table beforehand of each end device, checking your IPs, netmasks, etc. so that the configuration process goes smoothly. For example:
+![image](https://user-images.githubusercontent.com/71037439/215777148-650c7767-4987-416f-9e99-ce160857bcbc.png)
+
 # Issues and Troubleshooting
 
 # Questions/Reflection
