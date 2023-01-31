@@ -83,9 +83,19 @@ switchport trunk encapsulation dotlq
 ```
 switchport mode trunk
 ```
+```
+switchport trunk allowed vlan add [VLAN_NUM]
+```
 For the edge switches you can just run:
 ```
 switchport mode trunk
+```
+```
+switchport trunk allowed vlan add [VLAN_NUM]
+```
+In case you need to remove any VLANs:
+```
+switchport trunk allowed vlan remove [VLAN_NUM]
 ```
 In this lab:
 * VLANs include 100, 110, 130, and 140 on the core switches
