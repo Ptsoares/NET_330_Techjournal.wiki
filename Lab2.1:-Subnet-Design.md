@@ -11,6 +11,37 @@ Below is a screenshot of the Packet Tracer environment for reference:
 * The Distribution Layer has two Core Switches to connect East and West
 * In the Edge Layer, there are two routers in both the East and West sections, and underneath those routers are a series of end devices, including PCs, Laptops, and Lab Computers
 # Useful Commands/Instructions
+## Part 1. Adding VLANs to router databases
+Step one is to set up the VLANs so that we can segment our network for greater security. In each router, this is the process for adding VLANs to the database: 
+ 
+Select "Enter/Return"
+```
+enable
+```
+```
+configure terminal
+```
+```
+vlan [VLAN_NUM]
+```
+```
+name [VLAN_NAME]
+``` 
+To remove a VLAN from the database (ex. a mistake was made):
+```
+no vlan [VLAN_NUM]
+```
+In this lab:
+* VLANs **100** (FacStaff) and **110** (Student) need to be added to all of the routers
+* VLAN **130** (Lab1) needs to be added to East-02 switch only
+* VLAN **140** (Lab2) needs to be added to West-02 switch only
+## Part 2. Assigning VLANs to Ports
+
+In this lab:
+* All edge switches assigned VLAN 100 (FacStaff) on ports 4-12 
+* All edge switches assigned VLAN 110 (Student) on ports 13-20
+* East-Edge-02 assigned VLAN 130 (Lab1) on ports 21-24
+* West-Edge-02 assigned VLAN 140 (Lab2) on ports 21-24
 
 # Issues and Troubleshooting
 
