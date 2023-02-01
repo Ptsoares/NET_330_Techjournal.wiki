@@ -12,7 +12,7 @@ The best way to confirm that DHCP is working as expected is to connect a machine
 ## IV. Configure DHCP Relay
 ![image](https://user-images.githubusercontent.com/71037439/216144557-04af4435-ab07-453c-ac8b-17dbb7c0a9d0.png)
   
-The image above demonstrates the commands that were run in the East-Core-Switch to configure the DHCP relay--what's happening is each VLAN is being pointed to the IP address of the DHCP server so that packets know where to go when DHCP related traffic is generated within their subnet.
+The image above demonstrates the commands that were run in the East-Core-Switch to configure the DHCP relay--what's happening is each VLAN is being pointed to the IP address of the DHCP server so that packets know where to go when DHCP related traffic is generated within their subnet. This is how to assign IP helper addresses.
 ## V. Configure Clients to use DHCP
 Once the relay is complete, click into the config of each end device, under the global settings, and set the Gateway/DNS IPv4 button to "DHCP" instead of "Static". Repeat this for all of the machines. Using `ipconfig /release` followed by `ipconfig /renew` should present you with DHCP assigned addresses. At this point all of the machines should be able to ping one another.
 # Issues and Troubleshooting
