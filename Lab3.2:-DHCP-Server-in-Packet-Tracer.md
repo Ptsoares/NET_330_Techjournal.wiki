@@ -6,7 +6,9 @@ Start by clicking on the server that was created in the last lab, navigating to 
 We need to set up a separate DHCP pool for each of the subnets that have been created, and for that, we'll need to reference the table that we created in lab 2.1. (I've attached a screenshot below for convenience):
  
 ![image](https://user-images.githubusercontent.com/71037439/216139957-a51ee8bb-0c72-461f-8fc8-b539c5a1849e.png)
- 
+  
+## III. Test the DHCP server
+The best way to confirm that DHCP is working as expected is to connect a machine directly to the East-Core-Switch (ex. on FE 0/4) and see if you can get a DHCP-assigned address. `ipconfig /renew` is a helpful command to run to see if the IP will populate. If it does, your DHCP is working.
 ## IV. Configure DHCP Relay
 ![image](https://user-images.githubusercontent.com/71037439/216144557-04af4435-ab07-453c-ac8b-17dbb7c0a9d0.png)
   
