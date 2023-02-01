@@ -134,10 +134,13 @@ I didn't have any major troubleshooting issues during this lab, I just had to tr
 What are three terms from this lab that you explored further?
 ### Trunk Port
 * A trunk port is a connection between switches that allows for multiple flows of data (for multiple VLANs)
+ 
 Source: https://www.techopedia.com/definition/27008/trunk-port
 ### Twisted Pair Cable
-"straight-through cables are used for dissimilar devices and crossover cables are used for similar devices"
+* "straight-through cables are used for dissimilar devices and crossover cables are used for similar devices"
+ 
 Source: https://www.bridgeheadit.com/straight-through-vs-crossover-cables-whats-the-difference/
 ### Multilayer Switch
-"The major difference between the packet switching operation of a router and that of a layer 3 switch is the actual implementation. In general-purpose routers, packet switching is usually implemented in software that runs on a microprocessor, whereas a layer 3 switch performs the same operation using dedicated application-specific integrated circuit (ASIC) hardware."
+* "The major difference between the packet switching operation of a router and that of a layer 3 switch is the actual implementation. In general-purpose routers, packet switching is usually implemented in software that runs on a microprocessor, whereas a layer 3 switch performs the same operation using dedicated application-specific integrated circuit (ASIC) hardware."
+ 
 Source: https://www.networxsecurity.org/members-area/glossary/m/multilayer-switch.html
