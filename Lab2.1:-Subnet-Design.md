@@ -131,8 +131,13 @@ At this point you should be able to ping any device from any other device in the
 # Issues and Troubleshooting
 I didn't have any major troubleshooting issues during this lab, I just had to triple-check IPs as I went so that configurations were correct. I remembered that in Packet Tracer the first ping request or two after a major config adjustment doesn't go through, so everything worked as intended with a little time.
 # Questions/Reflection
-Completed:
-* Commands to navigate different modes on a Cisco Switch/Router (enable, config t...) and how you know what mode you are in
-* Commands to create VLANS on switch
-* Setting access and trunk ports on switch
-* Configure interfaces in "ranges"
+What are three terms from this lab that you explored further?
+### Trunk Port
+* A trunk port is a connection between switches that allows for multiple flows of data (for multiple VLANs)
+Source: https://www.techopedia.com/definition/27008/trunk-port
+### Twisted Pair Cable
+"straight-through cables are used for dissimilar devices and crossover cables are used for similar devices"
+Source: https://www.bridgeheadit.com/straight-through-vs-crossover-cables-whats-the-difference/
+### Multilayer Switch
+"The major difference between the packet switching operation of a router and that of a layer 3 switch is the actual implementation. In general-purpose routers, packet switching is usually implemented in software that runs on a microprocessor, whereas a layer 3 switch performs the same operation using dedicated application-specific integrated circuit (ASIC) hardware."
+Source: https://www.networxsecurity.org/members-area/glossary/m/multilayer-switch.html
