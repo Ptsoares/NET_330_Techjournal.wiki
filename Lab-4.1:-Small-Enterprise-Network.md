@@ -28,6 +28,43 @@ no [CONFIG_LINE_OR_SETTING]
 5. Select Kali
 6. Select Live Kali AMD64
 ## Resetting a switch if it has a configuration/password
+1. Hold the "Mode" button and plug in the switch (power it on, there's no power button)
+2. After ~15 seconds, there should be a message resembling the following:  
+ 
+"The system has been interrupted prior to initializing the
+flash filesystem.  The following commands will initialize
+the flash filesystem, and finish loading the operating
+system software:
+flash_init
+load_helper
+boot
+switch:"
+
+This means that the device has been booted into recovery mode. 
+3. You'll need to mount "Flash" to edit the configuration: 
+Type:
+```
+flash_init
+```
+This will mount/initialize the flash file system.
+4. Now you should be able to run the following:
+```
+dir flash:
+```
+Which will show you the contents of flash.
+5. Now delete the configuration and VLAN database:
+```
+del flash:config.text
+```
+```
+del flash:vlan.dat
+``` 
+Type:
+```
+boot
+```
+And then type `N` to enter setup.
+A note from the professor: "NOTE: on Catalyst Switches, these are synched with the configuration files in NVRAM - deleting them here will cause the switch to boot without a startup-config.  So it will boot to the factory-fresh default config"
 # Issues and Troubleshooting
 
 # Questions/Reflection
