@@ -21,7 +21,12 @@ To delete a configuration setting/line:
 no [CONFIG_LINE_OR_SETTING]
 ```
 ## Booting off of a USB (Kali Linux)
-
+1. Obtain a trusted thumb drive
+2. Plug the USB into the device (Blue port only..?)
+3. Reboot the device and repeatedly press the "F10" key while booting
+4. Select "Vendor Product Code... " UEFI (Should be partition 2)
+5. Select Kali
+6. Select Live Kali AMD64
 ## Resetting a switch if it has a configuration/password
 # Issues and Troubleshooting
 
