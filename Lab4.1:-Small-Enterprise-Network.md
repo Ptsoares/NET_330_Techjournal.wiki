@@ -6,7 +6,7 @@ Setting a hostname:
 Hostname [DESIRED_HOSTNAME]
 ```
 
-The network settings can be applied by navigating to them through the search bar instead of just using the toolbar icon–since that was returning a “disconnected” message, and it was taking a little while for the network to register as properly connected.
+In the Kali Box: The network settings can be applied by navigating to them through the search bar instead of just using the toolbar icon–since that was returning a “disconnected” message, and it was taking a little while for the network to register as properly connected.
 
 
 Most of the setup commands are covered in previous labs, however, I've provided some helpful techniques below that may be helpful in the future that didn't need to be used, but were provided:
