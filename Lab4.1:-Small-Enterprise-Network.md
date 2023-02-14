@@ -1,6 +1,14 @@
 # Overview
 The goal of this lab was to create a small enterprise network that will be continuously built upon.
 # Useful Commands & Instructions
+Setting a hostname:
+```
+Hostname [DESIRED_HOSTNAME]
+```
+
+The network settings can be applied by navigating to them through the search bar instead of just using the toolbar icon–since that was returning a “disconnected” message, and it was taking a little while for the network to register as properly connected.
+
+
 Most of the setup commands are covered in previous labs, however, I've provided some helpful techniques below that may be helpful in the future that didn't need to be used, but were provided:
 ## Saving a Cisco Configuration (They don't save automatically and will be lost on reboot otherwise)
 ```cisco
@@ -67,5 +75,8 @@ And then type `N` to enter setup.
 
 A note from the professor: "NOTE: on Catalyst Switches, these are synched with the configuration files in NVRAM - deleting them here will cause the switch to boot without a startup-config--it will boot to the factory-fresh default config"
 # Issues and Troubleshooting
-
+One of the issues we faced during this lab was attempting to run commands from the console–in order for non-configuration commands (i.e. “show run”) to work in the config mode, we needed to add “do” in front of the command. This helped us double check VLAN assignments especially. 
+ 
+When booting to Kali, we ended up having to try a different USB port, as the bootable device isn't showing up. One of the ports didn’t register the USB while another did. It turned out that the USB was faulty (poor physical connection between the input and the chip), so this shouldn’t be an issue in the future.
 # Questions/Reflection
+This lab on the whole went smoothly, once the switches got up and running (which was much slower than in Packet Tracer!). Using labels for organization and dividing the tasks up among the both of us, we were able to finish configuring the small enterprise network with some pointers from the professor.
