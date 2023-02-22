@@ -62,8 +62,13 @@ interface FastEthernet0/3
 ### Configure Data-Center-Core Switch
 
 ### Configure the DHCP Server
+Start out by referencing the subnet table--we need to ensure that the DHCP address pool is configured so that IPs remain in their proper range, and still allow for some static IPs in the beginning and/or end of the subnet. In general, it's a good idea to provide a few spare DHCP addresses in the pool above what's required whenever possible. Here's a screenshot of the DHCP configuration in Packet Tracer:
+  
+![image](https://user-images.githubusercontent.com/71037439/220749063-fa02b5d7-e669-4e4b-816e-5f703e4d2b34.png)
  
-IP Helper Addresses (Data-Center-Core and Hospital Router):
+Keep in mind the techniques that were outlined in the earlier DHCP labs, especially when to use the "Add" versus "Save" option. Each of the VLANs has their own DHCP pool. 
+
+IP Helper Addresses (Need to be on Data-Center-Core and Hospital Router, since they don't have multiple VLANs configured):
 ```
 interface Vlan1
  ip address 10.16.7.1 255.255.255.0
@@ -91,7 +96,7 @@ interface Vlan140
 ```
 
 ### Configure Clients in North-Wing Edge
-
+Use DHCP to autoconfigure most of the network setup!
 ### Configure DNS
 
 The other server will be used for DNS. Like DHCP, turn on the service, and use the interface to add A records for each of the servers now in the network (ns.[BOX].com and dhcp.[BOX].com, respectively)
@@ -104,5 +109,6 @@ The DNS server address can now be added to the DHCP server settings:
 
 
 # Issues and Troubleshooting
-
+The primary troubleshooting issue that I faced in this lab was forgetting to set VLAN 1 (default) to `no shutdown` in order to ensure it's turned on. Because it wasn't active, I wasn't able to get my DHCP working as expected. Once I did this, the issue cleared and DNS also started working.
 # Questions/Reflection
+I learned quite a few useful techniques for working with Packet Tracer in this lab, namely copy/pasting configurations between the CLI, changing the Packet Tracer settings to permanently show interface names, and configuring the file so it automatically backs itself up. Configuring local DNS was the easiest element of this lab, and I spent most of my time working with the VLAN databases.
