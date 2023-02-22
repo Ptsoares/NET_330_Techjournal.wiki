@@ -71,7 +71,11 @@ interface Vlan1
 ![image](https://user-images.githubusercontent.com/71037439/220750099-99f81922-8b62-40d9-8a98-087df4787bcf.png)
 
 ### Configure North-Wing Edge Switch
+When working with the Core switches, make sure to add specific VLANs to port ranges, so that when devices are connected using DHCP, they're assigned the proper address that correlates with their VLAN: 
 
+![image](https://user-images.githubusercontent.com/71037439/220750599-2240e044-3c1d-4750-8a60-8b69a15fbed7.png)
+ 
+Make sure to add the VLANs to the VLAN database as well.
 ### Configure Data-Center-Core Switch
 
 ### Configure the DHCP Server
