@@ -8,6 +8,9 @@ One of the downfalls of Packet Tracer is that it doesn't save automatically unle
 3. Navigate to the "Miscellaneous" tab in the "Preferences" window
 4. Under the "General" section, change the "Auto File Backup Interval" from "OFF" to "1 Min" (Or whichever interval you consider appropriate
 5. Make sure to save the Packet Tracer file after setting this to start automatically backing up the file
+## Show interfaces in Packet Tracer
+![image](https://user-images.githubusercontent.com/71037439/220732208-a4f4e761-3537-4924-87a2-ef5fc3bd99e5.png)
+
 ## Network Design
 It's best to design the network before you get too far into the configuration in order to spot potential issues early on--it's not fun to go back through existing configurations and make changes retroactively!
  
