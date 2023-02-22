@@ -30,6 +30,28 @@ Here's a screenshot of the subnet table I created:
 With our network address and subnet table complete, we can move on to the setup of "physical" hardware within the Packet Tracer environment:
  
 ![image](https://user-images.githubusercontent.com/71037439/220504965-311764a9-34b9-4133-a242-fc2c314c7dc1.png)
+## Configuring the network
+### Configure Hospital Router
+
+### Configure North-Core Switch
+
+### Configure North-Wing Edge Switch
+
+### Configure Data-Center-Core Switch
+
+### Configure the DHCP Server
+
+### Configure Clients in North-Wing Edge
+
+### Configure DNS
+
+The other server will be used for DNS. Like DHCP, turn on the service, and use the interface to add A records for each of the servers now in the network (ns.[BOX].com and dhcp.[BOX].com, respectively)
+ 
+![image](https://user-images.githubusercontent.com/71037439/220521578-1581ec86-6868-4594-bf4f-ffb903798225.png) 
+
+The DNS server address can now be added to the DHCP server settings:
+ 
+![image](https://user-images.githubusercontent.com/71037439/220521393-3d0fc1f7-55a5-4379-a2b1-ff4f757eae34.png)
 
 
 # Issues and Troubleshooting
