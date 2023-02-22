@@ -56,7 +56,18 @@ interface FastEthernet0/3
  switchport mode trunk
 ```
 ### Configure North-Core Switch
-
+Make sure to set up trunk ports as well as add the VLANs to the switch.
+```
+interface GigabitEthernet0/1
+ switchport mode trunk
+!
+interface GigabitEthernet0/2
+ switchport mode trunk
+!
+interface Vlan1
+ no ip address
+ shutdown
+```
 ### Configure North-Wing Edge Switch
 
 ### Configure Data-Center-Core Switch
