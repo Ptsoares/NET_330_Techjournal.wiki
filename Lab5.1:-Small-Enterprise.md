@@ -35,7 +35,26 @@ With our network address and subnet table complete, we can move on to the setup 
 ![image](https://user-images.githubusercontent.com/71037439/220504965-311764a9-34b9-4133-a242-fc2c314c7dc1.png)
 ## Configuring the network
 ### Configure Hospital Router
+Add VLANs: 
 
+![image](https://user-images.githubusercontent.com/71037439/220746362-ecf96916-fa49-4d54-b08d-aa4d393b394c.png)
+ 
+Configure IPs to VLANs: 
+
+![image](https://user-images.githubusercontent.com/71037439/220746989-4245ea57-f384-4cb8-9b6a-107bceff1aa9.png)
+ 
+Add trunk ports for the North/South sides:
+```
+interface FastEthernet0/1
+ switchport trunk allowed vlan 1-1001
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/3
+ switchport access vlan 140
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+```
 ### Configure North-Core Switch
 
 ### Configure North-Wing Edge Switch
@@ -43,6 +62,33 @@ With our network address and subnet table complete, we can move on to the setup 
 ### Configure Data-Center-Core Switch
 
 ### Configure the DHCP Server
+ 
+IP Helper Addresses (Data-Center-Core and Hospital Router):
+```
+interface Vlan1
+ ip address 10.16.7.1 255.255.255.0
+ ip helper-address 10.16.7.3
+!
+interface Vlan110
+ mac-address 0060.706e.4001
+ ip address 10.16.0.1 255.255.254.0
+ ip helper-address 10.16.7.3
+!
+interface Vlan120
+ mac-address 0060.706e.4002
+ ip address 10.16.2.1 255.255.254.0
+ ip helper-address 10.16.7.3
+!
+interface Vlan130
+ mac-address 0060.706e.4004
+ ip address 10.16.4.1 255.255.254.0
+ ip helper-address 10.16.7.3
+!
+interface Vlan140
+ mac-address 0060.706e.4005
+ ip address 10.16.6.1 255.255.255.0
+ ip helper-address 10.16.7.3
+```
 
 ### Configure Clients in North-Wing Edge
 
