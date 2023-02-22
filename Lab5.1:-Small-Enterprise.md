@@ -67,7 +67,9 @@ interface GigabitEthernet0/2
 interface Vlan1
  no ip address
  shutdown
-```
+``` 
+![image](https://user-images.githubusercontent.com/71037439/220750099-99f81922-8b62-40d9-8a98-087df4787bcf.png)
+
 ### Configure North-Wing Edge Switch
 
 ### Configure Data-Center-Core Switch
