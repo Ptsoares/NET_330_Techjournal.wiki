@@ -22,6 +22,9 @@ Default Subnet (VLAN 1) used for networking services such as DHCP and DNS (150 I
 * "Office" VLAN used for administrative staff (300 IP's)
 * "Counseling" VLAN used by mental health practice (150 IPs)
 Here's a screenshot of the VLAN table I created:
+ 
+![image](https://user-images.githubusercontent.com/71037439/220499255-5237a8a9-1120-467b-9b95-62301406c998.png)
+ 
 
 # Issues and Troubleshooting
 
