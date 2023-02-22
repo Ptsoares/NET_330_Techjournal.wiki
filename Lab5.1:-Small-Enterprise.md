@@ -9,22 +9,28 @@ One of the downfalls of Packet Tracer is that it doesn't save automatically unle
 4. Under the "General" section, change the "Auto File Backup Interval" from "OFF" to "1 Min" (Or whichever interval you consider appropriate
 5. Make sure to save the Packet Tracer file after setting this to start automatically backing up the file
 ## Network Design
-It's best to design the network before you get too far into configuration in order to spot potential issues early on--it's not fun to go back through existing configurations and make changes retroactively!
+It's best to design the network before you get too far into the configuration in order to spot potential issues early on--it's not fun to go back through existing configurations and make changes retroactively!
  
 Networks were assigned to the class based on the workstation being used. In my case, that means my network is **10.16.0.0/8**, based on the hostname: 
  
 ![image](https://user-images.githubusercontent.com/71037439/220493364-b1347184-a682-4db0-b8b4-bfe390ec50c9.png)
   
+### Subnet Table
 Now that our network address is settled, it's time to make a subnet table. Here's the network requirements: 
 Default Subnet (VLAN 1) used for networking services such as DHCP and DNS (150 IP's)
 * "Clinic" VLAN used for Dr.'s and Nurses (300 IP's)
 * "Visitor" VLAN used by patients and guests (300 IP's)
 * "Office" VLAN used for administrative staff (300 IP's)
 * "Counseling" VLAN used by mental health practice (150 IPs)
-Here's a screenshot of the VLAN table I created:
+Here's a screenshot of the subnet table I created:
  
 ![image](https://user-images.githubusercontent.com/71037439/220499255-5237a8a9-1120-467b-9b95-62301406c998.png)
  
+### Building the network in Packet Tracer
+With our network address and subnet table complete, we can move on to the setup of "physical" hardware within the Packet Tracer environment:
+ 
+![image](https://user-images.githubusercontent.com/71037439/220504965-311764a9-34b9-4133-a242-fc2c314c7dc1.png)
+
 
 # Issues and Troubleshooting
 
