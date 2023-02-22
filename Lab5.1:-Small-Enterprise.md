@@ -76,8 +76,10 @@ When working with the Core switches, make sure to add specific VLANs to port ran
 ![image](https://user-images.githubusercontent.com/71037439/220750599-2240e044-3c1d-4750-8a60-8b69a15fbed7.png)
  
 Make sure to add the VLANs to the VLAN database as well.
-### Configure Data-Center-Core Switch
-
+### Configure Data-Center-Core Switch 
+Make sure that VLAN 1 (or whichever VLAN the DHCP and other management devices are running off of) is set up/`no shutdown`.
+ 
+This doesn't need to have a trunk port since it's only using the one VLAN.
 ### Configure the DHCP Server
 Start out by referencing the subnet table--we need to ensure that the DHCP address pool is configured so that IPs remain in their proper range, and still allow for some static IPs in the beginning and/or end of the subnet. In general, it's a good idea to provide a few spare DHCP addresses in the pool above what's required whenever possible. Here's a screenshot of the DHCP configuration in Packet Tracer:
   
