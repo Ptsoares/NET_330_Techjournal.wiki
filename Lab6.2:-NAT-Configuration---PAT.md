@@ -44,16 +44,16 @@ This router configuration will set the default route of router 1 to router 2.
  
 At this point, there are no external connections possible from the PCs. 
 ## Configuring PAT
-Like with Static NAT, we must first define "inside" and "outside" interfaces on the router that will perform NAT (Router1). Keep in mind that unlike in the previous lab, the server, not the clients, is outside now:
+Like with Static NAT, we must first define "inside" and "outside" interfaces on the router that will perform NAT (Router1):
 ```
-Router1(config)#interface serial 0/0/0
+Router1(config)#interface fastEthernet 0/0
 Router1(config-if)#ip nat inside
 Router1(config-if)#exit
-Router1(config)#interface fastEthernet 0/0
+Router1(config)#interface serial 0/0/0
 Router1(config-if)#ip nat outside
 Router1(config-if)#exit
 ```
-PAT involves the creation of an address pool--in this case, there's only one address we want to use so that IP is repeated. If you wanted a longer range, the second IP (another, different IP) would represent the end of the pool instead. Note that this pool is named "test" but you can name according to your own convention:
+PAT involves the creation of an address pool--in this case, there's only one address we want to use so that IP is repeated. If you wanted a longer range, the second IP (another, different IP) would represent the end of the pool instead. Note that this pool is named "test" but you can name it according to your own convention:
 ```
 Router1(config)#ip nat pool test 30.0.0.120 30.0.0.120 netmask 255.0.0.0
 ```
@@ -76,5 +76,6 @@ On the NAT router, you can show the NAT table by running the following command:
 Router1#show ip nat translations
 ```
 # Issues and Troubleshooting
-
+The only issue I faced in this lab was that I got my "inside" and "outside" interfaces mixed up. When accessing the web server wasn't working, I used `do show run` on Router1 to check the configuration. Everything else looked correct, but I noticed that the command I'd run in reference to the source list seemed backward relative to what I'd set "inside" and "outside" interfaces as. Once I swapped the interface roles, the connection worked as expected.
 # Questions / Reflection
+N/A
