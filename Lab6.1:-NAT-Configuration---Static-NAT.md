@@ -41,7 +41,10 @@ Configure routing on both routers (NOTE THE ROUTER NUMBER IN THE COMMAND LINE):
 R1(config)#ip route 30.0.0.0 255.0.0.0 20.0.0.1
 R0(config)#ip route 50.0.0.0 255.0.0.0 20.0.0.2
 ```
-At this point, it's a good idea to test the connectivity by pinging the router addresses from the PCs. There should be no direct route to the Web Server, so pinging the server from the PCs shouldn't work.
+At this point, it's a good idea to test the connectivity by pinging the router addresses from the PCs. There should be no direct route to the Web Server, so pinging the server from the PCs shouldn't work: 
+
+![image](https://user-images.githubusercontent.com/71037439/221935556-0be21e28-02c3-49de-9ced-a40c97d293d7.png)
+
 ## Configuring Static NAT on Router 1
 This consists of two steps:
 1. Determine the "inside" and "outside" on the NAT interfaces
