@@ -44,8 +44,37 @@ This router configuration will set the default route of router 1 to router 2.
  
 At this point, there are no external connections possible from the PCs. 
 ## Configuring PAT
+Like with Static NAT, we must first define "inside" and "outside" interfaces on the router that will perform NAT (Router1). Keep in mind that unlike in the previous lab, the server, not the clients, is outside now:
+```
+Router1(config)#interface serial 0/0/0
+Router1(config-if)#ip nat inside
+Router1(config-if)#exit
+Router1(config)#interface fastEthernet 0/0
+Router1(config-if)#ip nat outside
+Router1(config-if)#exit
+```
+PAT involves the creation of an address pool--in this case, there's only one address we want to use so that IP is repeated. If you wanted a longer range, the second IP (another, different IP) would represent the end of the pool instead. Note that this pool is named "test" but you can name according to your own convention:
+```
+Router1(config)#ip nat pool test 30.0.0.120 30.0.0.120 netmask 255.0.0.0
+```
+Once the address pool has been created, it's time to create the access list. This determines what internal IPs can use the public IP:
+```
+Router1(config)#access-list 1 permit 192.168.0.0 0.0.0.255
+``` 
+Note the "inverted" netmask--this means that the last full octet range of IPs can be used in this address. 
 
-
+Finally, create the rule that allows these two elements to be utilized:
+```
+Router1(config)#ip nat inside source list 1 pool test overload
+```
+This command instructs the router that the access list specified can be translated to the PAT IP address(es) specified in the pool "test" when moving from the "inside" to the "outside". `Overload` specifies that the IP can be used by almost all the ports, or ~64K, meaning ~64K different IPs could share the same public IP. 
+ 
+At this point, PAT should be working, and it should be possible to connect to the web server from the PCs. 
+ 
+On the NAT router, you can show the NAT table by running the following command:
+```
+Router1#show ip nat translations
+```
 # Issues and Troubleshooting
 
 # Questions / Reflection
