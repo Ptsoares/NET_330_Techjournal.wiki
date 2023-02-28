@@ -63,7 +63,10 @@ Creating the rule:
 ```
 R1(config)#ip nat inside source static 10.0.0.2 50.0.0.1
 ```
-It should now be possible to reach out to the web server using its NAT address (50.0.0.1).
+It should now be possible to reach out to the web server using its NAT address (50.0.0.1). Below is a screenshot showing before and after static NAT is configured:
+ 
+![image](https://user-images.githubusercontent.com/71037439/221936466-b413faf6-138f-4d31-a7ea-778e9a2e3765.png)
+
 # Issues and Troubleshooting
 
 # Questions/Reflection
