@@ -68,5 +68,6 @@ It should now be possible to reach out to the web server using its NAT address (
 ![image](https://user-images.githubusercontent.com/71037439/221936466-b413faf6-138f-4d31-a7ea-778e9a2e3765.png)
 
 # Issues and Troubleshooting
-
+There were no issues encountered in this lab!
 # Questions/Reflection
+N/A
