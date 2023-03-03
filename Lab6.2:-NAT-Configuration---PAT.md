@@ -76,6 +76,6 @@ On the NAT router, you can show the NAT table by running the following command:
 Router1#show ip nat translations
 ```
 # Issues and Troubleshooting
-The only issue I faced in this lab was that I got my "inside" and "outside" interfaces mixed up. When accessing the web server wasn't working, I used `do show run` on Router1 to check the configuration. Everything else looked correct, but I noticed that the command I'd run in reference to the source list seemed backward relative to what I'd set "inside" and "outside" interfaces as. Once I swapped the interface roles, the connection worked as expected.
+The only issue I faced in this lab was that I got my "inside" and "outside" interfaces mixed up. When accessing the web server wasn't working, I used `do show run` on Router1 to check the configuration. Everything else looked correct, but I noticed that the command I'd run in reference to the source list seemed backward relative to what I'd set "inside" and "outside" interfaces as. Once I swapped the interface roles, the connection worked as expected. Packet Tracer simulation came in handy for troubleshooting, since I used ping tests and DHCP requests to see where packets were failing, which helped identify what machines needed to be reconfigured/added to. The simulation mode also has a series of filters to control what traffic is seen, such as ICMP packets.
 # Questions / Reflection
 N/A
