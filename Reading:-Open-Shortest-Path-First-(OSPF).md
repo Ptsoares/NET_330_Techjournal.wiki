@@ -56,3 +56,28 @@ And here's an accompanying network map for reference:
 * The LSDBs must be symmetric (i.e. the dot locations must match), but the costs don't need to (i.e. the values can be different from table to table)
 * There's no cost to reach a router from a network, in order to avoid multiple competing costs (ex. **reaching a network from a router cost** is the proper cost value--each router is a member of the network it's connected to)
 ## LSDB Information Storage and Protection
+* Each router has a copy of the LSDB, but the database itself isn't made from an individual router (distant, indirect connections are included in an LSDB)
+* LSAs are used to get a newly connected router "up-to-date" via OSPF messaging (covered later)
+* OSPF is an interior routing protocol (only used inside the AS), so the boundary routers use OSPF for the interior connections, and another (exterior routing protocol) for communications with exterior routers
+# OSPF Hierarchical Topology
+* In order to account for the larger number of routers in a large AS, the communications (LSAs) would increase--to accommodate for this issue, hierarchical topology is implemented, so that not all routers are peers and performance doesn't suffer--and not every router has to have an exhaustive LSDB
+## OSPF Areas
+* AS in this context is no longer a single, flat structure--it's now hierarchical
+* The AS is split into areas that have a certain amount of contiguous routers and networks
+* These specific areas are managed by the routers within (like a virtual AS within the actual, much larger AS)
+* These areas are interconnected, allowing information to be shared among all the areas of the AS
+* An area ~= sub-AS
+* Routers that are within >1 area have LSDBs for each area, and link the areas together (share routing information)
+## Router Roles in OSPF Hierarchical Topology
+* This topology is hierarchical because all the routers in the AS are no longer peers in a single group
+* The higher level of a two-layer hierarchy is called the **backbone** (area 0)
+* Routers have different roles depending on connection type and location (this doesn't connect to the boundary router designation): 
+
+**Internal Routers** are only connected to routers or networks within a single area (LSDB for just that area)
+
+**Area Border Routers** are connected to routers or networks in multiple areas (LSDBs for each area they are in)
+
+**Backbone Routers** include all Area Border Routers, but also includes any routers that connect to any other backbone routers (which are considered area 0 routers if that's all they do)
+
+* Thus, only backbone routers need to know the details of the entire AS and it's areas
+* Routing in this model occurs in 1 of 2 ways, depending on device location
