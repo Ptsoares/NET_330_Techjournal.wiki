@@ -90,3 +90,4 @@ And here's an accompanying network map for reference:
  
 In the example, routers RA and RD are internal routers, and routers RB and RC are area border routers (and thus also backbone routers). RA, RB, and RC will have LSDB data on Area 1, while RB, RC, and RD will have LSDB data on Area 2. RB and RC have a separate (shared) LSDB for the backbone that's essentially a combination of the two area's LSDBs
 # OSPF Route Determination Using SPF Trees
+**_RESUME HERE_**
