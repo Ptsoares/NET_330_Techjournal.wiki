@@ -90,4 +90,61 @@ And here's an accompanying network map for reference:
  
 In the example, routers RA and RD are internal routers, and routers RB and RC are area border routers (and thus also backbone routers). RA, RB, and RC will have LSDB data on Area 1, while RB, RC, and RD will have LSDB data on Area 2. RB and RC have a separate (shared) LSDB for the backbone that's essentially a combination of the two area's LSDBs
 # OSPF Route Determination Using SPF Trees
-**_RESUME HERE_**
+* Each router in the AS or area has the same LSDB, thus it represents a neutral view of the connections between routers and networks
+## The SPF Tree
+* Each router assists in keeping the LSDB updated--but it needs to determine what routes it should use for datagrams it receives from other networks. Therefore, it needs a view of the internetwork from its own perspective, and not just a neutral view, like that of the LSDB.
+* The router transforms the LSDB table into an SPF tree--the topology of information of the AS or area with the router that constructs the tree at the top. Each directly connected router/network is a layer down, and so on and so forth, etc.
+* This tree (logical construct) can be used to calculate the cost for that router to reach any router or network in the AS or area. This results in the creation of a routing table that specifies the cost and the next hop since routers only need the next hop and not the whole path stored.
+* This tree is dynamic and reliant on the LSDB--therefore, changes to the LSDB change the SPF tree and ultimately the routing table information
+## OSPF Route Determination
+Here's an example of the LSDB from earlier, where the dots have been replaced with costs:
+ 
+![image](https://user-images.githubusercontent.com/71037439/222940363-9aacdedb-8dd1-4628-b339-bd73c2b237a9.png)
+
+...and here's the associated logical visual aid for reference purposes:
+
+![image](https://user-images.githubusercontent.com/71037439/222940408-10fa2000-1f39-418c-895d-f60f812ac58a.png)
+ 
+Here's a visual of how the SPF Tree is "constructed" from the perspective of Router RC:
+
+![image](https://user-images.githubusercontent.com/71037439/222940473-bde000ad-24c4-49a2-949d-2762f73a2ac0.png)
+ 
+This diagram shows the establishment of the best path to various networks. Here's a quote from the reading about this process:
+
+"The arrows here represent not the transfer of data, but rather the examination of various links from a router to other routers or networks. In panel 1, Router RC examines its LSDB and determines the cost for each of its directly linked devices. In panel 2, the second level of the SPF tree is constructed by adding to those numbers the costs of all routers/networks that connect to the routers/networks found in panel 1. (The black arrows represent looking back in the direction we came from in the prior step, which we don't pursue.) In panel 3 the process continues, resulting in the determination of a cost of 5 for Router RC to reach Network N1 and 10 to reach Network N4." 
+ 
+### First Level
+To construct the first level, establish directly connected devices.
+### Second Level
+To construct the second level, all devices that can be directly reached by the first level devices are identified--add the cost to reach each device on the first level to the cost of each device at the second level. Certain possibilities are eliminated since they're inefficient or irrelevant (ex. a path coming back to the source router)
+### Third Level
+Continue the process by looking for devices that connect to the filtered devices located on the second level, and filter out the viable options for this level as well. Continue as far out as the AS or area goes. 
+ 
+Here is the table of calculated OSPF Routes after following the process above for the example:
+
+![image](https://user-images.githubusercontent.com/71037439/222940704-72a7b2be-b826-4721-9694-400268f93276.png)
+
+And here's the calculated SPF Tree (final results of calculation process):
+
+![image](https://user-images.githubusercontent.com/71037439/222940735-e3ce91ed-ecea-4e7c-b6e3-12cb5fb0f8bc.png)
+
+Note that the table and diagram above don't represent that if this were connected to a larger network, and RC was the backbone router, it would also contain routes for the other connected networks/areas.
+# OSPF General Operation
+* "The main job of OSPF is to facilitate the exchange of routing information between routers"
+* Routers have the responsibility of timing and maintenance, as well as generating and responding to OSPF messages.
+## OSPF Message Types
+* **OSPF _doesn't_ use UDP**, it forms datagrams directly using protocol 89 for the Internet Protocol (IP) Protocol Field.
+* There are five different message types:
+1. Hello
+2. Database Description
+3. Link State Request
+4. Link State Update
+5. Link State Acknowledgement
+* Hello is a form of DISCOVERY for adjacent routers 
+* Database Description contains the topology of the AS or area (contains the LSDB)--large messages may be sent in sequences
+* Link State Requests are used by a router to request updated information about parts of the LSDB from another router (specifies the links the sender wants more information on)
+* Link State Updates contain the updated information about links on the LSDB -- they're responses to the Link State Requests (often broadcast by routers regularly)
+* Link State Acknowledgements are an explicit acknowledgment of receipt.
+## OSPF Messaging
+* When a router starts, a Hello message is sent to determine if nearby routers are running OSPF, and it uses hello messages 
+## OSPF Message Authentication
