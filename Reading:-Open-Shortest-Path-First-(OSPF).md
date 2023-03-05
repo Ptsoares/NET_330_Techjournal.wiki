@@ -153,4 +153,52 @@ There are three types of message authentication, ranging from least to most secu
 2. Simple Password Authentication
 3. Cryptographic Authentication
 # OSPF Message Formats
+Here's a more detailed breakdown of the five different message formats:
+## OSPF Common Header Format
+* All message types share a similar message structure, beginning with a shared 24-byte header
+* Below is a table detailing the header contents:
 
+![image](https://user-images.githubusercontent.com/71037439/222942490-7ee850fa-8fcb-4edc-a7b5-3182e5ce2979.png)
+
+Here's the common datagram diagram:
+
+![image](https://user-images.githubusercontent.com/71037439/222942515-39c71d85-a337-4f11-a0c6-dee97c3db9b1.png)
+
+The body of the message depends on the message type. See RFC 2328 for the most detail.
+## OSPF Hello Message Format
+* Hello messages have a Type value of 1 in the header
+
+![image](https://user-images.githubusercontent.com/71037439/222942567-8b7e987f-cfa0-40a3-be8c-9fc21c290dc0.png)
+
+## OSPF Database Description Message Format
+* Database Description messages have a Type value of 2 in the header
+
+![image](https://user-images.githubusercontent.com/71037439/222942612-4949c67a-cec5-486e-8bf2-6e46fa0f5d9f.png)
+
+## OSPF Link State Request Message Format
+* Link State Request messages have a Type value of 3 in the header
+
+![image](https://user-images.githubusercontent.com/71037439/222942644-879c0af7-159c-4930-a06e-86a720bfc368.png)
+
+## OSPF Link State Update Message Format
+* Link State Update messages have a Type value of 4 in the header
+
+![image](https://user-images.githubusercontent.com/71037439/222942675-f5793896-7960-4d9c-82a0-83ead72cd655.png)
+
+## OSPF Link State Acknowledgement Format
+* Link State Acknowledgement messages have a Type value of 5 in the header
+
+![image](https://user-images.githubusercontent.com/71037439/222942708-5a45ff39-558f-4794-a45e-883f017dff24.png)
+
+## OSPF Link State Advertisements and the LSA Header Format
+* Several message types (shown above) include LSAs, fields carrying topological information about the LSDB
+* Each LSA has a common header with 20 bytes and then a number of fields to explain the link
+* Here's a table to describe the header and the LS Types:
+
+![image](https://user-images.githubusercontent.com/71037439/222942764-8ebec981-e3e0-4e72-89f7-6187715fdbe1.png)
+
+* The body of the LSA has specific fields that are dependent on the value of the LS Type field:
+1. For normal links to a router, the LSA includes ID of the router and metric to reach it + details about the router (i.e. boundary or border router)
+2. LSAs for networks include subnet mask + info about other routers on the network
+3. Summary LSAs include metric + summarized address + subnet mask
+4. External LSAs include a number of additional fields allowing the router to communicate (see Appendix A of RFC 2328 for details)
