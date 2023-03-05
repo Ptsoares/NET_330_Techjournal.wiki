@@ -80,4 +80,13 @@ And here's an accompanying network map for reference:
 **Backbone Routers** include all Area Border Routers, but also includes any routers that connect to any other backbone routers (which are considered area 0 routers if that's all they do)
 
 * Thus, only backbone routers need to know the details of the entire AS and it's areas
-* Routing in this model occurs in 1 of 2 ways, depending on device location
+* Routing in this model occurs in 1 of 2 ways, depending on device location:
+1. If source + destination = same area, routing occurs over networks/routing in that area
+2. If source + destination != same area, the datagram is routed from the source to an area border router in the source area, over the backbone to the destination area border router, and finally delivered to its destination
+
+* Here's an example of the same AS from earlier, but using a hierarchical model:
+
+![image](https://user-images.githubusercontent.com/71037439/222937892-7781f450-3808-4854-a403-601df51bb18c.png)
+ 
+In the example, routers RA and RD are internal routers, and routers RB and RC are area border routers (and thus also backbone routers). RA, RB, and RC will have LSDB data on Area 1, while RB, RC, and RD will have LSDB data on Area 2. RB and RC have a separate (shared) LSDB for the backbone that's essentially a combination of the two area's LSDBs
+# OSPF Route Determination Using SPF Trees
