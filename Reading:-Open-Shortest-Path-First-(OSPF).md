@@ -148,3 +148,9 @@ Note that the table and diagram above don't represent that if this were connecte
 ## OSPF Messaging
 * When a router starts, a Hello message is sent to determine if nearby routers are running OSPF, and it uses hello messages 
 ## OSPF Message Authentication
+There are three types of message authentication, ranging from least to most secure:
+1. Null authentication (none)
+2. Simple Password Authentication
+3. Cryptographic Authentication
+# OSPF Message Formats
+
