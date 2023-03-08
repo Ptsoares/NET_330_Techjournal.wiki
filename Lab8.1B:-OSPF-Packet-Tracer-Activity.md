@@ -22,7 +22,12 @@ East Router:
 
 ![image](https://user-images.githubusercontent.com/71037439/223840317-d5077128-d36f-4f98-aa31-45ddaf71996b.png)
 
-Configure user PC's to fit in the networks (I used the X.X.X.2 addresses).
+Configure user PC's to fit in the networks (I used the X.X.X.2 addresses). 
+ 
+Showing OSPF is working (run on router):
+```
+sh ip route
+```
 # Issues and Troubleshooting
 
 # Questions/Reflection
