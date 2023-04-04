@@ -3,6 +3,7 @@ The goal of this lab is to continue with our work on the larger network that beg
 # Useful Commands and Instructions
 Step 1 in this process was to go through the routers and laptops and assign IPs to the necessary interfaces, and ensure that the interfaces were turned on. Once this was complete, the network looked like this:
  
+![image](https://user-images.githubusercontent.com/71037439/229937781-a44b37a9-8d9e-4fae-8ffd-569d750afc2e.png)
 
 # Issues and Troubleshooting
 
