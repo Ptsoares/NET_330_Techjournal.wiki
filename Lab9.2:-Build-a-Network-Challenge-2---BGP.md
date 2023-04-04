@@ -5,7 +5,25 @@ Step 1 in this process was to go through the routers and laptops and assign IPs 
  
 ![image](https://user-images.githubusercontent.com/71037439/229937781-a44b37a9-8d9e-4fae-8ffd-569d750afc2e.png)
  
-There are some issues at the link between the BTV router and the ISP--in order to fix that we have a couple of configurations to do.
+There are some issues at the link between the BTV router and the ISP--in order to fix that we have a couple of configurations to do: 
+ 
+To send the default route to others in the area:
+```
+enable
+```
+```
+config t
+```
+```
+router ospf 1
+```
+```
+default-information originate
+```
+To advertise all of the Foster 202 routes:
+```
+redistribute ospf 1
+```
 # Issues and Troubleshooting
 
 # Questions/Reflections
