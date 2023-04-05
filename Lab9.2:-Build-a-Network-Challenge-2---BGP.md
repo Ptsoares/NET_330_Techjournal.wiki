@@ -20,7 +20,10 @@ router ospf 1
 ```
 default-information originate
 ```
-To advertise all of the Foster 202 routes:
+To advertise all of the Foster 202 routes (Still on BTV router):
+```
+router bgp 3033
+```
 ```
 redistribute ospf 1
 ```
