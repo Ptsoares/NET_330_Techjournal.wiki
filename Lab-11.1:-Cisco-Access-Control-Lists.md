@@ -39,6 +39,10 @@ interface Serial0/0/0
 ip access-group [ACCESS_GROUP] out
 ```
 Here are some helpful examples/points of reference for future use:
+ 
+![image](https://user-images.githubusercontent.com/71037439/231344844-eb3a2676-457e-421d-8650-2f4fd9845a8f.png)
+ 
+![image](https://user-images.githubusercontent.com/71037439/231344894-31303318-d599-43fe-b362-055afad5021b.png)
 
 # Issues and Troubleshooting
 I ran into some strange roadblocks in this lab. I found that for the most part, the ACLs became somewhat intuitive, and I could navigate most content with relative ease. I struggled, however, with some more detailed aspects such as how/if I could add multiple access groups to the same interface/direction. I also haven't yet determined how to focus on the port numbers and not necessarily the IP addresses--blocking all traffic except for the internet proved difficult as a result.
